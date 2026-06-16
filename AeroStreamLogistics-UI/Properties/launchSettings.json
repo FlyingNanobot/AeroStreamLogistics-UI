@@ -1,38 +1,14 @@
 {
   "profiles": {
-    "http": {
+    "AeroStreamLogistics-UI": {
       "commandName": "Project",
       "launchBrowser": true,
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development"
       },
       "dotnetRunMessages": true,
-      "applicationUrl": "http://aerostreamlogistics-ui.dev.localhost:5211"
-    },
-    "https": {
-      "commandName": "Project",
-      "launchBrowser": true,
-      "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Development"
-      },
-      "dotnetRunMessages": true,
-      "applicationUrl": "https://aerostreamlogistics-ui.dev.localhost:7018;http://aerostreamlogistics-ui.dev.localhost:5211"
-    },
-    "IIS Express": {
-      "commandName": "IISExpress",
-      "launchBrowser": true,
-      "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Development"
-      }
+      "applicationUrl": "https://aerostreamlogistics-ui.dev.localhost:7018"
     }
   },
-  "$schema": "https://json.schemastore.org/launchsettings.json",
-  "iisSettings": {
-    "windowsAuthentication": false,
-    "anonymousAuthentication": true,
-    "iisExpress": {
-      "applicationUrl": "http://localhost:63895/",
-      "sslPort": 44335
-    }
-  }
+  "$schema": "https://json.schemastore.org/launchsettings.json"
 }

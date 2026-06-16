@@ -1,5 +1,3 @@
 <Solution>
   <Project Path="AeroStreamLogistics-UI/AeroStreamLogistics-UI.csproj" />
-  <Project Path="Business/Business.csproj" />
-  <Project Path="Object/Object.csproj" />
 </Solution>
