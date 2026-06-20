@@ -1,5 +1,4 @@
 @page "/dashboard"
-@using AeroStreamLogistics_UI.Object.Models
 
 <PageTitle>Dashboard</PageTitle>
 
@@ -19,36 +18,25 @@ else if (!string.IsNullOrEmpty(errorMessage))
 else
 {
     <h4>Live Flights (@Model.LiveFlights?.Count ?? 0)</h4>
-
-    @if (Model.LiveFlights == null || Model.LiveFlights.Count == 0)
+    <!-- existing table -->
+    @if (Model.History != null && Model.History.Count > 0)
     {
-        <p>No live flights.</p>
-    }
-    else
-    {
-        <table class="table table-sm table-striped">
+        <h4 class="mt-4">Flight History</h4>
+        <table class="table table-sm">
             <thead>
                 <tr>
-                    <th>Flight</th>
-                    <th>Airline</th>
-                    <th>Origin</th>
-                    <th>Destination</th>
-                    <th>Status</th>
-                    <th>Altitude (ft)</th>
-                    <th>Speed (kt)</th>
+                    <th>Timestamp</th>
+                    <th>Altitude</th>
+                    <th>Speed</th>
                 </tr>
             </thead>
             <tbody>
-                @foreach (var f in Model.LiveFlights)
+                @foreach (var h in Model.History)
                 {
                     <tr>
-                        <td>@f.FlightId</td>
-                        <td>@f.Airline</td>
-                        <td>@f.Origin</td>
-                        <td>@f.Destination</td>
-                        <td>@f.Status</td>
-                        <td>@f.AltitudeFeet</td>
-                        <td>@f.SpeedKnots</td>
+                        <td>@h.Timestamp.ToLocalTime()</td>
+                        <td>@h.Alt</td>
+                        <td>@h.Speed</td>
                     </tr>
                 }
             </tbody>
@@ -58,17 +46,12 @@ else
     @if (Model.RecentAlerts != null && Model.RecentAlerts.Count > 0)
     {
         <h5 class="mt-4">Recent Alerts</h5>
-        <ul class="list-group">
-            @foreach (var a in Model.RecentAlerts)
-            {
-                <li class="list-group-item d-flex justify-content-between align-items-start">
-                    <div>
-                        <div class="fw-bold">@a.Severity - @a.Message</div>
-                        <div class="small text-muted">@a.FlightId • @a.TimestampUtc.ToLocalTime()</div>
-                    </div>
-                    <span class="badge bg-@(a.Severity == AnomalySeverity.Critical ? "danger" : a.Severity == AnomalySeverity.Warning ? "warning" : "secondary")">@a.Severity</span>
-                </li>
-            }
-        </ul>
+        <!-- existing alerts list -->
+    }
+
+    @if (!string.IsNullOrEmpty(Model.RawArchive))
+    {
+        <h5 class="mt-4">Raw Archive (S3)</h5>
+        <pre>@Model.RawArchive</pre>
     }
 }
